@@ -1,6 +1,6 @@
 path: .
 train: train/images
-val: valid/images
+val: test/images
 test: test/images
 
 nc: 14
