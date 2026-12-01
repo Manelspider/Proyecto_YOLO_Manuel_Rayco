@@ -1,0 +1,14 @@
+lego_azul
+lego_rojo
+lego_verde
+lego_amarillo
+lego_muneco
+lego_naranja
+lego_blanco
+lego_gris
+lego_negro
+lego_rosa
+lego_celeste
+lego_marron
+lego_morado
+lego_estructura

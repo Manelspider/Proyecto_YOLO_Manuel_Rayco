@@ -1,0 +1,4 @@
+Imagenes lego_129 a lego_240
+Fuente: https://github.com/MiguelDiLalla/Brickssifier_Studwise (bricks_dataset.zip)
+Licencia: Apache License 2.0, Copyright 2025 Miguel Di Lalla
+Cajas originales del dataset; color de cada pieza asignado y revisado a mano.

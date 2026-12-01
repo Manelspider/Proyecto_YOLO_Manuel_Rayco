@@ -1,0 +1,4 @@
+Imagenes lego_79 a lego_128
+Fuente: https://github.com/hitachigjoafli/Lego-dataset
+Licencia: Apache License 2.0
+Etiquetas originales (clase legogubbe) convertidas a la clase 4 (lego_muneco).
