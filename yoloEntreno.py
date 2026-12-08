@@ -2,17 +2,25 @@ import os
 import sys
 import subprocess
 
+# Evita el error de OpenMP duplicado típico de Anaconda en Windows
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+
 import cv2
+import torch
 from ultralytics import YOLO
 
 if __name__ == "__main__":
-    modelo = YOLO("yolo26n.yaml")
+    # Partimos de pesos preentrenados (transfer learning): con ~150 imágenes desde cero no converge bien
+    modelo = YOLO("yolo26n.pt")
 
     modelo.train(
         data="dataLegos.yaml",
-        epochs=100,
+        epochs=150,
         imgsz=640,
-        pretrained=False,
+        pretrained=True,
+        name="train",  # Guarda siempre en runs/detect/train/weights/best.pt
+        exist_ok=True,
+        device=0,  # Fuerza la GPU (falla si CUDA no está disponible)
     )
 
     print(f"Modelo entrenado para la interfaz: {modelo.trainer.best}")

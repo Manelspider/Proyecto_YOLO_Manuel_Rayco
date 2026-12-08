@@ -6,9 +6,9 @@ from ultralytics import YOLO
 import cv2
 
 
-def detectar(img):
-    # Llamo al modelo, le digo que NO me dibuje cajitas con una probabilidad de menos del 25%
-    results = model.predict(source=img, conf=0.25, save=False, verbose=False)
+def detectar(img, conf):
+    # Llamo al modelo, le digo que NO me dibuje cajitas con una probabilidad menor que conf
+    results = model.predict(source=img, conf=conf, save=False, verbose=False)
 
     # Cojo la primera imagen
     print(results)
@@ -51,7 +51,10 @@ if __name__ == "__main__":
     model = YOLO(str(args.pesos))
     demo = gr.Interface(
         fn=detectar,
-        inputs=gr.Image(type="filepath"),
+        inputs=[
+            gr.Image(type="filepath"),
+            gr.Slider(0.05, 0.9, value=0.1, step=0.05, label="Confianza mínima"),
+        ],
         outputs=[
             gr.Image(label="Resultado"),
             gr.Textbox(label="¿Cuántos objetos hemos detectado?"),
