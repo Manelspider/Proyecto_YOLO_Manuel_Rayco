@@ -5,6 +5,8 @@
 Prepara las imágenes y etiquetas de entrenamiento, validación y prueba según
 `dataLegos.yaml` y ejecuta `python yoloEntreno.py`. Al terminar el
 entrenamiento se muestra la ruta del modelo `best.pt`.
+Se usa la GPU CUDA si está disponible; en caso contrario se utiliza la CPU,
+que puede tardar considerablemente más.
 
 Ejecuta la interfaz indicando esa ruta:
 
