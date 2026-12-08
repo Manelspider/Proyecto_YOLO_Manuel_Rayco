@@ -7,34 +7,28 @@ import cv2
 
 
 def detectar(img, conf):
-    # Llamo al modelo, le digo que NO me dibuje cajitas con una probabilidad menor que conf
+    # Usa el modelo entrenado y el umbral de confianza elegido en la interfaz.
     results = model.predict(source=img, conf=conf, save=False, verbose=False)
 
-    # Cojo la primera imagen
-    print(results)
     result = results[0]
-    boxes = result.boxes  # Esto son las cajas...
 
-    # Selecciono la imagen generada
-    imagen = result.plot()  # Esta imagen contiene las cajas ya metidas!
-    imagen = cv2.cvtColor(imagen, cv2.COLOR_BGR2RGB) # Con esto cambio el orden de colores de BGR a RGB
-    # SI quitáis esta linea de arriba veréis la imagen como en "azul". Es por una librería de Python
-    # Que usa YOLO por debajo, que representa las imagenes en BGR en vez de en RGB.
+    imagen = result.plot()
+    # YOLO devuelve la imagen en BGR; Gradio necesita RGB para mostrarla correctamente.
+    imagen = cv2.cvtColor(imagen, cv2.COLOR_BGR2RGB)
 
-    num_objetos = len(result.boxes) # boxes es un array de todas las cajas que se han identificado
+    num_objetos = len(result.boxes)
 
     if num_objetos == 0:
         mensaje = "No se ha detectado ningún objeto."
     else:
         mensaje = f"Se han detectado {num_objetos} objetos."
 
-
-
     return imagen, mensaje
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Interfaz para el modelo YOLO entrenado.")
+    # Ruta de best.pt generada por yoloEntreno.py si no se indica otra al ejecutar.
     parser.add_argument(
         "pesos",
         nargs="?",

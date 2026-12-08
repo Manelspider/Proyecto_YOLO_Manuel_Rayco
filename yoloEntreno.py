@@ -1,13 +1,12 @@
 import os
 import sys
 import subprocess
-
-# Evita el error de OpenMP duplicado típico de Anaconda en Windows
-os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
-
 import cv2
 import torch
 from ultralytics import YOLO
+
+# Evita el error de OpenMP duplicado típico de Anaconda en Windows
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 if __name__ == "__main__":
     dispositivo = 0 if torch.cuda.is_available() else "cpu"
@@ -21,7 +20,7 @@ if __name__ == "__main__":
         epochs=300,
         imgsz=640,
         pretrained=True,
-        name="train",  # Guarda siempre en runs/detect/train/weights/best.pt
+        name="train",
         exist_ok=True,
         device=dispositivo,
     )
